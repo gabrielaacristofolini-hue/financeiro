@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <!-- ?v= muda a cada atualização para o navegador nunca misturar arquivos novos com antigos do cache -->
-  <link rel="stylesheet" href="css/estilo.css?v=20261125-4">
+  <link rel="stylesheet" href="css/estilo.css?v=20261208-1">
 </head>
 <body>
   <div class="pagina">
@@ -20,12 +20,9 @@
         <h1>Meus Gastos</h1>
         <p class="subtitulo" id="periodo">Carregando…</p>
       </div>
-      <label class="mes">
-        <span>Mês</span>
-        <strong id="mesTexto">—</strong>
-        <select id="selMes" aria-label="Escolher mês" hidden></select>
-      </label>
     </header>
+
+    <nav class="meses" id="meses" role="tablist" aria-label="Escolher mês"></nav>
 
     <section class="kpis" aria-label="Resumo" id="kpis"></section>
 
@@ -89,7 +86,7 @@
         document.body.appendChild(s);
       };
       carregar('dados/transacoes.js?t=' + Date.now(), function () {
-        carregar('js/app.js?v=20261125-4', function () { if (!window.PAINEL_OK) falha(); });
+        carregar('js/app.js?v=20261208-1', function () { if (!window.PAINEL_OK) falha(); });
       });
     })();
   </script>

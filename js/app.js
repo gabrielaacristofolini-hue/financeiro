@@ -26,6 +26,7 @@
     'Pets': '#8a5a2b',
     'Bar e cigarro': '#1f3a5f',
     'Saúde': '#4fc1e0',
+    'Academia': '#0f766e',
     'Assinaturas': '#a83c8c',
     'Impostos e tarifas': '#6b7a2a',
   };
@@ -70,12 +71,12 @@
   }
 
   // Período coberto pelos extratos dentro do mês escolhido.
-  function cobertura() {
-    const [a, n] = estado.mes.split('-').map(Number);
+  function cobertura(mes = estado.mes) {
+    const [a, n] = mes.split('-').map(Number);
     const ultimoDia = new Date(a, n, 0).getDate();
-    const ext = (F.extratos || []).filter(e => e.de.slice(0, 7) <= estado.mes && e.ate.slice(0, 7) >= estado.mes);
-    const de = ext.map(e => (e.de.slice(0, 7) < estado.mes ? estado.mes + '-01' : e.de)).sort()[0];
-    const ate = ext.map(e => (e.ate.slice(0, 7) > estado.mes ? `${estado.mes}-${ultimoDia}` : e.ate)).sort().slice(-1)[0];
+    const ext = (F.extratos || []).filter(e => e.de.slice(0, 7) <= mes && e.ate.slice(0, 7) >= mes);
+    const de = ext.map(e => (e.de.slice(0, 7) < mes ? mes + '-01' : e.de)).sort()[0];
+    const ate = ext.map(e => (e.ate.slice(0, 7) > mes ? `${mes}-${ultimoDia}` : e.ate)).sort().slice(-1)[0];
     const dias = de && ate ? +ate.slice(8) - +de.slice(8) + 1 : 0;
     return { de, ate, dias, ultimoDia, completo: de && ate && de.endsWith('-01') && +ate.slice(8) === ultimoDia };
   }
@@ -102,6 +103,7 @@
     const total = grupos.reduce((s, g) => s + g.total, 0);
     if (estado.categoria && !grupos.some(g => g.nome === estado.categoria)) estado.categoria = '';
     const cob = cobertura();
+    abas();
     topo(cob);
     kpis(doMes, grupos, total, cob);
     pizza(grupos, total);
@@ -110,12 +112,34 @@
     lancamentos(doMes);
   }
 
+  // Uma aba por mês, com o total gasto; o mês escolhido fica no endereço (#2026-11).
+  function abas() {
+    $('meses').innerHTML = LISTA_MESES.map(m => {
+      const cob = cobertura(m);
+      const total = soma(GASTOS.filter(t => t.mes === m));
+      const nota = cob.completo ? 'mês completo' : cob.ate ? `até ${dm(cob.ate)}` : '';
+      const ativa = m === estado.mes;
+      return `<button type="button" role="tab" class="aba${ativa ? ' ativa' : ''}" aria-selected="${ativa}" data-mes="${m}">
+        <span class="aba-mes">${capital(nomeMes(m))} <small>${m.slice(0, 4)}</small></span>
+        <span class="aba-valor">${moeda(total)}</span>
+        <span class="aba-nota">${nota}</span>
+      </button>`;
+    }).join('');
+    $('meses').querySelectorAll('.aba').forEach(b => b.addEventListener('click', () => trocarMes(b.dataset.mes)));
+  }
+
+  function trocarMes(m) {
+    if (m === estado.mes) return;
+    estado.mes = m; estado.categoria = ''; estado.dia = '';
+    history.replaceState(null, '', '#' + m);
+    render();
+  }
+
   function topo(cob) {
     $('sobretitulo').textContent = `${capital(nomeMes(estado.mes))} de ${estado.mes.slice(0, 4)}`;
     $('periodo').textContent = cob.de
       ? `Para onde foi o dinheiro de ${dm(cob.de)} a ${dm(cob.ate)}${cob.completo ? '' : ' · mês em andamento'}`
       : 'Para onde foi o dinheiro';
-    $('mesTexto').textContent = `${capital(nomeMes(estado.mes))} ${estado.mes.slice(0, 4)}`;
     $('rodape').textContent = F.atualizadoEm ? `Atualizado em ${F.atualizadoEm.split('-').reverse().join('/')} · dados processados no chat` : '';
   }
 
@@ -127,7 +151,7 @@
     $('kpis').innerHTML =
       cartao('Total gasto', moeda(total), `${gastosTxt(qtd(doMes))} em ${grupos.length} categorias`, 'destaque') +
       cartao('Média por dia', cob.dias ? moeda(total / cob.dias) : '—', cob.dias ? `em ${cob.dias} dias de extrato` : '') +
-      cartao('Gastos fixos', total ? pct(fixo / total, 0) : '—', `${moeda(fixo)} em aluguel, contas e assinaturas`) +
+      cartao('Gastos fixos', total ? pct(fixo / total, 0) : '—', `${moeda(fixo)} em ${[...new Set(doMes.filter(t => FIXAS.includes(t.categoria)).map(t => t.categoria.toLowerCase()))].join(', ').replace(/, ([^,]*)$/, ' e $1') || 'nada fixo ainda'}`) +
       cartao('Sem destino (Outros)', moeda(outros), total ? `${pct(outros / total)} do total` : '');
   }
 
@@ -241,14 +265,9 @@
   // ---------- início ----------
   try {
     if (!window.FINANCAS) throw new Error('dados/transacoes.js não carregou');
-    if (LISTA_MESES.length > 1) {
-      $('mesTexto').hidden = true;
-      const sel = $('selMes');
-      sel.hidden = false;
-      sel.innerHTML = LISTA_MESES.slice().reverse().map(m => `<option value="${m}">${capital(nomeMes(m))} ${m.slice(0, 4)}</option>`).join('');
-      sel.value = estado.mes;
-      sel.addEventListener('change', e => { estado.mes = e.target.value; estado.categoria = ''; estado.dia = ''; render(); });
-    }
+    const doEndereco = location.hash.slice(1);
+    if (LISTA_MESES.includes(doEndereco)) estado.mes = doEndereco;
+    addEventListener('hashchange', () => { const m = location.hash.slice(1); if (LISTA_MESES.includes(m)) trocarMes(m); });
     render();
     window.PAINEL_OK = true;
   } catch (erro) {

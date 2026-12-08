@@ -4,6 +4,8 @@ Uma página simples, publicada no **GitHub Pages**, que mostra para onde foi o d
 
 ## O que a página mostra
 
+No topo há uma aba para cada mês, com o total gasto. O mês escolhido fica no endereço; por exemplo, `#2026-11` abre direto em novembro.
+
 - **Destaques**: total gasto, média por dia, porcentagem de gastos fixos e quanto está em "Outros".
 - **Para onde foi o dinheiro**: pizza completa com todas as categorias, ao lado da tabela de categorias com valor, % e barra de proporção. Clicar numa fatia ou numa categoria filtra a página.
 - **Gastos por dia**: uma barra por dia do mês. Clicar num dia filtra os lançamentos.
