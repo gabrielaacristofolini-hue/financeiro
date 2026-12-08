@@ -13,12 +13,15 @@
  *
  * Associações fixas (aplicadas mesmo quando o extrato vem sem observação):
  *   Ronilson Gonçalves  -> Bar do Ronilson, "Bar e cigarro"
- *   Marcio Rogério Higino -> Lanches do Marcio, "Alimentação"
+ *   Marcio Rogério Higino -> Lanches do Marcio, "Delivery"
  *   Nosso Gás (e Água)  -> água mineral/galão, "Contas da casa"
  *   M4 Produtos e Serviços (R$ 20) -> recarga de celular, "Contas da casa"
- *   99 Food             -> delivery, "Alimentação"
+ *   99 Food             -> "Delivery"
  *   Débito em conta R$ 23,90 (dia 23) -> Spotify, "Assinaturas"
  *   Ana Klara Souza Silva -> Kakau (Ana Klara)
+ *
+ * Comida (regra do Gabriel, 08/12): lanche ou comida pedida/trazida para casa -> "Delivery";
+ * comer ou beber fora (restaurante, pizzaria, sorvete no shopping, jantar) -> "Lazer".
  */
 window.FINANCAS = {
   atualizadoEm: '2026-12-08',
@@ -62,7 +65,7 @@ window.FINANCAS = {
     { data: '2026-11-04', valor: 42.44, tipo: 'Pix recebido', nome: 'Kakau (Ana Klara)', categoria: 'Outros',
       obs: 'Troco dos R$ 300 que enviei à Kakau no dia anterior.',
       nota: 'Abate o gasto em Outros; não é renda.' },
-    { data: '2026-11-04', valor: -78.05, tipo: 'Pix enviado', nome: '99 Food', categoria: 'Alimentação',
+    { data: '2026-11-04', valor: -78.05, tipo: 'Pix enviado', nome: '99 Food', categoria: 'Delivery',
       obs: 'Pedido de Burger King pelo 99 Food.' },
 
     // ---------------- 05/11 ----------------
@@ -72,7 +75,7 @@ window.FINANCAS = {
       obs: 'Aluguel.' },
     { data: '2026-11-05', valor: -437.82, tipo: 'Boleto', nome: 'Bulbe Energia', categoria: 'Contas da casa',
       obs: 'Conta de energia elétrica.' },
-    { data: '2026-11-05', valor: -53.00, tipo: 'Pix enviado', nome: 'Lanches do Marcio', categoria: 'Alimentação',
+    { data: '2026-11-05', valor: -53.00, tipo: 'Pix enviado', nome: 'Lanches do Marcio', categoria: 'Delivery',
       obs: 'Lanche.' },
 
     // ---------------- 06/11 ----------------
@@ -86,7 +89,7 @@ window.FINANCAS = {
       obs: 'Pagamento do cartão de crédito.' },
     { data: '2026-11-06', valor: -12.00, tipo: 'Débito', nome: 'Carlos Cuba (Mercado Pago)', categoria: 'Transporte',
       obs: 'Corrida de Uber.' },
-    { data: '2026-11-06', valor: -6.00, tipo: 'Débito', nome: 'Shopping Gov. Valadares', categoria: 'Alimentação',
+    { data: '2026-11-06', valor: -6.00, tipo: 'Débito', nome: 'Shopping Gov. Valadares', categoria: 'Lazer',
       obs: 'Sorvete no shopping.' },
     { data: '2026-11-06', valor: -19.66, tipo: 'Débito', nome: 'Farmácia Indiana', categoria: 'Saúde',
       obs: 'Compra na farmácia.' },
@@ -111,7 +114,7 @@ window.FINANCAS = {
 
     // ---------------- 09/11 ----------------
     { data: '2026-11-09', valor: -13.98, tipo: 'Débito', nome: 'Juvenal Supermercado', categoria: 'Mercado' },
-    { data: '2026-11-09', valor: -44.95, tipo: 'Pix enviado', nome: '99 Food', categoria: 'Alimentação' },
+    { data: '2026-11-09', valor: -44.95, tipo: 'Pix enviado', nome: '99 Food', categoria: 'Delivery' },
 
     // ---------------- 10/11 ----------------
     { data: '2026-11-10', valor: -95.10, tipo: 'Débito', nome: 'Juvenal Supermercado', categoria: 'Mercado' },
@@ -128,8 +131,10 @@ window.FINANCAS = {
     { data: '2026-11-12', valor: -29.12, tipo: 'Boleto', nome: 'Receita Federal (DARF)', categoria: 'Impostos e tarifas' },
     { data: '2026-11-12', valor: -10.00, tipo: 'Pix enviado', nome: 'Israel Santos Barbosa', categoria: 'Transporte',
       obs: 'Corrida de Uber.' },
-    { data: '2026-11-12', valor: -103.80, tipo: 'Débito', nome: 'Burger King', categoria: 'Alimentação' },
-    { data: '2026-11-12', valor: -10.00, tipo: 'Débito', nome: 'Burger King', categoria: 'Alimentação' },
+    { data: '2026-11-12', valor: -103.80, tipo: 'Débito', nome: 'Burger King', categoria: 'Lazer',
+      nota: 'Compra no débito no próprio Burger King, então contei como saída (Lazer).' },
+    { data: '2026-11-12', valor: -10.00, tipo: 'Débito', nome: 'Burger King', categoria: 'Lazer',
+      nota: 'Mesma ida ao Burger King da compra de R$ 103,80.' },
     { data: '2026-11-12', valor: -12.99, tipo: 'Débito', nome: 'Americanas', categoria: 'Compras',
       obs: 'Escorredor de talheres para a casa.' },
     { data: '2026-11-12', valor: -17.00, tipo: 'Pix enviado', nome: 'Silas Israel de Souza e Silva', categoria: 'Transporte',
@@ -161,7 +166,7 @@ window.FINANCAS = {
     { data: '2026-11-18', valor: -25.96, tipo: 'Débito', nome: 'Juvenal Supermercado', categoria: 'Mercado' },
 
     // ---------------- 19/11 ----------------
-    { data: '2026-11-19', valor: -72.00, tipo: 'Débito', nome: 'Lanches do Marcio', categoria: 'Alimentação',
+    { data: '2026-11-19', valor: -72.00, tipo: 'Débito', nome: 'Lanches do Marcio', categoria: 'Delivery',
       obs: 'Lanche por delivery.' },
 
     // ---------------- 20/11 ----------------
@@ -188,11 +193,11 @@ window.FINANCAS = {
     { data: '2026-11-24', valor: 2050.00, tipo: 'Pix recebido', nome: 'Bruno Albiero Negócios Digitais', categoria: 'Salário e renda' },
     { data: '2026-11-24', valor: -2200.00, tipo: 'Aplicação', nome: 'RDB Nubank', categoria: 'Investimentos',
       nota: 'Dinheiro guardado; não conta como gasto.' },
-    { data: '2026-11-24', valor: -25.31, tipo: 'Pix enviado', nome: '99 Food', categoria: 'Alimentação',
+    { data: '2026-11-24', valor: -25.31, tipo: 'Pix enviado', nome: '99 Food', categoria: 'Delivery',
       nota: 'Dois pedidos de R$ 25,31 neste dia. O mesmo valor se repete em 01/12 e 02/12, então parece um pedido habitual, e não cobrança duplicada.' },
     { data: '2026-11-24', valor: -36.00, tipo: 'Débito', nome: 'Bar do Ronilson', categoria: 'Bar e cigarro',
       obs: 'Cigarro e cerveja no bar.' },
-    { data: '2026-11-24', valor: -25.31, tipo: 'Pix enviado', nome: '99 Food', categoria: 'Alimentação',
+    { data: '2026-11-24', valor: -25.31, tipo: 'Pix enviado', nome: '99 Food', categoria: 'Delivery',
       nota: 'Dois pedidos de R$ 25,31 neste dia. O mesmo valor se repete em 01/12 e 02/12, então parece um pedido habitual, e não cobrança duplicada.' },
 
     // ---------------- 25/11 ----------------
@@ -210,34 +215,34 @@ window.FINANCAS = {
     { data: '2026-11-28', valor: -40.96, tipo: 'Débito', nome: 'Juvenal Supermercado', categoria: 'Mercado' },
     { data: '2026-11-28', valor: -17.00, tipo: 'Débito', nome: 'Nosso Gás e Água', categoria: 'Contas da casa',
       obs: 'Água mineral.' },
-    { data: '2026-11-28', valor: -100.00, tipo: 'Débito', nome: 'Lanches do Marcio', categoria: 'Alimentação',
+    { data: '2026-11-28', valor: -100.00, tipo: 'Débito', nome: 'Lanches do Marcio', categoria: 'Delivery',
       obs: 'Lanche.' },
 
     // ---------------- 29/11 ----------------
     { data: '2026-11-29', valor: 200.00, tipo: 'Resgate', nome: 'RDB Nubank', categoria: 'Investimentos' },
-    { data: '2026-11-29', valor: -29.54, tipo: 'Pix enviado', nome: '99 Food', categoria: 'Alimentação' },
+    { data: '2026-11-29', valor: -29.54, tipo: 'Pix enviado', nome: '99 Food', categoria: 'Delivery' },
     { data: '2026-11-29', valor: -15.00, tipo: 'Débito', nome: 'Leonizio Azevedo Dias', categoria: 'Transporte',
       obs: 'Corrida de Uber.',
       nota: 'Mesmo motorista da corrida de inDrive de 01/11 (no extrato aparece como "Infpay* Leonizio Azeve").' },
-    { data: '2026-11-29', valor: -70.91, tipo: 'Débito', nome: 'Pizzaria Vieira Gourmet', categoria: 'Alimentação',
+    { data: '2026-11-29', valor: -70.91, tipo: 'Débito', nome: 'Pizzaria Vieira Gourmet', categoria: 'Lazer',
       obs: 'A Kakau foi na pizzaria.' },
     { data: '2026-11-29', valor: -12.00, tipo: 'Débito', nome: 'Rodrigo Bonfim Leite', categoria: 'Transporte',
       obs: 'Corrida de Uber.',
       nota: 'A maquininha está registrada como "Sorveteria Esplanadinha", mas a sua observação diz que foi Uber.' },
 
     // ---------------- 30/11 ----------------
-    { data: '2026-11-30', valor: -17.08, tipo: 'Débito', nome: 'Panificadora do Vall', categoria: 'Alimentação',
+    { data: '2026-11-30', valor: -17.08, tipo: 'Débito', nome: 'Panificadora do Vall', categoria: 'Delivery',
       obs: 'Padaria.' },
     { data: '2026-11-30', valor: -40.96, tipo: 'Débito', nome: 'Juvenal Supermercado', categoria: 'Mercado' },
-    { data: '2026-11-30', valor: -37.98, tipo: 'Pix enviado', nome: 'Kakau (Ana Klara)', categoria: 'Alimentação',
+    { data: '2026-11-30', valor: -37.98, tipo: 'Pix enviado', nome: 'Kakau (Ana Klara)', categoria: 'Delivery',
       obs: 'Pizza.' },
 
     // =============================== DEZEMBRO ===============================
 
     // ---------------- 01/12 ----------------
     { data: '2026-12-01', valor: 50.00, tipo: 'Resgate', nome: 'RDB Nubank', categoria: 'Investimentos' },
-    { data: '2026-12-01', valor: -25.31, tipo: 'Pix enviado', nome: '99 Food', categoria: 'Alimentação' },
-    { data: '2026-12-01', valor: -26.00, tipo: 'Pix enviado', nome: 'Kakau (Ana Klara)', categoria: 'Alimentação',
+    { data: '2026-12-01', valor: -25.31, tipo: 'Pix enviado', nome: '99 Food', categoria: 'Delivery' },
+    { data: '2026-12-01', valor: -26.00, tipo: 'Pix enviado', nome: 'Kakau (Ana Klara)', categoria: 'Delivery',
       obs: 'Lanche.' },
     { data: '2026-12-01', valor: -13.98, tipo: 'Débito', nome: 'Juvenal Supermercado', categoria: 'Mercado' },
     { data: '2026-12-01', valor: -18.00, tipo: 'Débito', nome: 'Bar do Ronilson', categoria: 'Bar e cigarro',
@@ -248,9 +253,9 @@ window.FINANCAS = {
     { data: '2026-12-02', valor: 276.19, tipo: 'Resgate', nome: 'RDB Nubank', categoria: 'Investimentos',
       nota: 'Resgate do valor exato da compra no Big Mais deste dia.' },
     { data: '2026-12-02', valor: -16.97, tipo: 'Débito', nome: 'Juvenal Supermercado', categoria: 'Mercado' },
-    { data: '2026-12-02', valor: -21.74, tipo: 'Pix enviado', nome: 'Kakau (Ana Klara)', categoria: 'Alimentação',
+    { data: '2026-12-02', valor: -21.74, tipo: 'Pix enviado', nome: 'Kakau (Ana Klara)', categoria: 'Delivery',
       obs: 'Lanche.' },
-    { data: '2026-12-02', valor: -25.31, tipo: 'Pix enviado', nome: '99 Food', categoria: 'Alimentação' },
+    { data: '2026-12-02', valor: -25.31, tipo: 'Pix enviado', nome: '99 Food', categoria: 'Delivery' },
     { data: '2026-12-02', valor: -276.19, tipo: 'Pix enviado', nome: 'Big Mais Supermercados', categoria: 'Mercado',
       nota: 'Pago com um resgate do RDB de mesmo valor, feito no mesmo dia. Voltaram R$ 9,63 de reembolso em 03/12.' },
 
@@ -279,7 +284,7 @@ window.FINANCAS = {
     { data: '2026-12-05', valor: -16.98, tipo: 'Débito', nome: 'Juvenal Supermercado', categoria: 'Mercado' },
     { data: '2026-12-05', valor: -25.00, tipo: 'Pix enviado', nome: 'Ramom Maxiliano Inácio da Silva', categoria: 'Transporte',
       obs: 'Corrida de Uber.' },
-    { data: '2026-12-05', valor: -274.20, tipo: 'Débito', nome: 'Mati Food Lab', categoria: 'Alimentação',
+    { data: '2026-12-05', valor: -274.20, tipo: 'Débito', nome: 'Mati Food Lab', categoria: 'Lazer',
       obs: 'Saímos para jantar.' },
     { data: '2026-12-05', valor: -45.89, tipo: 'Débito', nome: 'Farmácia Indiana', categoria: 'Saúde',
       obs: 'Compra na farmácia.' },
@@ -289,7 +294,7 @@ window.FINANCAS = {
       nota: 'Sem observação no extrato; associado ao bar como as demais compras no Ronilson.' },
 
     // ---------------- 06/12 ----------------
-    { data: '2026-12-06', valor: -35.00, tipo: 'Débito', nome: 'Lanches do Marcio', categoria: 'Alimentação',
+    { data: '2026-12-06', valor: -35.00, tipo: 'Débito', nome: 'Lanches do Marcio', categoria: 'Delivery',
       obs: 'Refrigerante e sorvete.' },
 
     // ---------------- 07/12 ----------------

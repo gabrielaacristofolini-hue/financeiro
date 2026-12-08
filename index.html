@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <!-- ?v= muda a cada atualização para o navegador nunca misturar arquivos novos com antigos do cache -->
-  <link rel="stylesheet" href="css/estilo.css?v=20261208-1">
+  <link rel="stylesheet" href="css/estilo.css?v=20261208-2">
 </head>
 <body>
   <div class="pagina">
@@ -86,7 +86,7 @@
         document.body.appendChild(s);
       };
       carregar('dados/transacoes.js?t=' + Date.now(), function () {
-        carregar('js/app.js?v=20261208-1', function () { if (!window.PAINEL_OK) falha(); });
+        carregar('js/app.js?v=20261208-2', function () { if (!window.PAINEL_OK) falha(); });
       });
     })();
   </script>

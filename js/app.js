@@ -19,7 +19,7 @@
     'Contas da casa': '#1baf7a',
     'Fatura do cartão': '#eda100',
     [OUTROS]: '#9a9c95',
-    'Alimentação': '#e34948',
+    'Delivery': '#e34948',
     'Lazer': '#e87ba4',
     'Transporte': '#6250d6',
     'Compras': '#008300',
