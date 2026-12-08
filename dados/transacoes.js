@@ -20,8 +20,8 @@
  *   Débito em conta R$ 23,90 (dia 23) -> Spotify, "Assinaturas"
  *   Ana Klara Souza Silva -> Kakau (Ana Klara)
  *
- * Comida (regra do Gabriel, 08/12): lanche ou comida pedida/trazida para casa -> "Delivery";
- * comer ou beber fora (restaurante, pizzaria, sorvete no shopping, jantar) -> "Lazer".
+ * Comida (regra do Gabriel, 08/12): "Delivery" só para o que vem de app de entrega (99 Food etc.)
+ * ou o que ele anotar como lanche; comer ou beber fora -> "Lazer"; padaria e pão para casa -> "Mercado".
  */
 window.FINANCAS = {
   atualizadoEm: '2026-12-08',
@@ -231,7 +231,7 @@ window.FINANCAS = {
       nota: 'A maquininha está registrada como "Sorveteria Esplanadinha", mas a sua observação diz que foi Uber.' },
 
     // ---------------- 30/11 ----------------
-    { data: '2026-11-30', valor: -17.08, tipo: 'Débito', nome: 'Panificadora do Vall', categoria: 'Delivery',
+    { data: '2026-11-30', valor: -17.08, tipo: 'Débito', nome: 'Panificadora do Vall', categoria: 'Mercado',
       obs: 'Padaria.' },
     { data: '2026-11-30', valor: -40.96, tipo: 'Débito', nome: 'Juvenal Supermercado', categoria: 'Mercado' },
     { data: '2026-11-30', valor: -37.98, tipo: 'Pix enviado', nome: 'Kakau (Ana Klara)', categoria: 'Delivery',
