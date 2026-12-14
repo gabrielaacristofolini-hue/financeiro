@@ -7,7 +7,7 @@
 
   // ---------- regras ----------
   const RECEITAS = ['Salário e renda', 'Recebimentos'];
-  const NEUTRAS = ['Investimentos', 'Transferência entre contas'];
+  const NEUTRAS = ['Investimentos', 'Transferência entre contas', 'Estornado'];
   const FIXAS = ['Moradia', 'Contas da casa', 'Assinaturas', 'Educação', 'Academia'];
   const OUTROS = 'Outros';
 

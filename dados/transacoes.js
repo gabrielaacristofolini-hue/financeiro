@@ -24,9 +24,9 @@
  * ou o que ele anotar como lanche; comer ou beber fora -> "Lazer"; padaria e pão para casa -> "Mercado".
  */
 window.FINANCAS = {
-  atualizadoEm: '2026-12-08',
+  atualizadoEm: '2026-12-14',
   extratos: [
-    { conta: 'Nubank (conta)', de: '2026-11-01', ate: '2026-12-08' },
+    { conta: 'Nubank (conta)', de: '2026-11-01', ate: '2026-12-14' },
   ],
   transacoes: [
     // =============================== NOVEMBRO ===============================
@@ -294,12 +294,102 @@ window.FINANCAS = {
       nota: 'Sem observação no extrato; associado ao bar como as demais compras no Ronilson.' },
 
     // ---------------- 06/12 ----------------
-    { data: '2026-12-06', valor: -35.00, tipo: 'Débito', nome: 'Lanches do Marcio', categoria: 'Delivery',
-      obs: 'Refrigerante e sorvete.' },
+    { data: '2026-12-06', valor: -35.00, tipo: 'Débito', nome: 'Lanches do Marcio', categoria: 'Mercado',
+      obs: 'Refrigerante e sorvete.',
+      nota: 'Em 10/12 você anotou que refrigerante no Marcio entra em Mercado, então este também foi para Mercado.' },
 
     // ---------------- 07/12 ----------------
     { data: '2026-12-07', valor: -120.00, tipo: 'Débito', nome: 'Corpus Academia', categoria: 'Academia',
       nota: 'Mensalidade da academia: mesmo valor pago à Corpus Academia em setembro e outubro.' },
     { data: '2026-12-07', valor: -16.89, tipo: 'Débito', nome: 'Juvenal Supermercado', categoria: 'Mercado' },
+
+    // ---------------- 08/12 ----------------
+    // Três Pix para a Nubank (R$ 620,34 + R$ 620,34 + R$ 29,29) voltaram por estorno no mesmo dia;
+    // a fatura foi paga de fato pelos boletos de R$ 620,34 e R$ 29,29. Pix e estornos se anulam ("Estornado").
+    { data: '2026-12-08', valor: -620.34, tipo: 'Pix enviado', nome: 'Nubank (Pix devolvido)', categoria: 'Estornado',
+      nota: 'Tentativa de pagar a fatura por Pix; o valor voltou por estorno no mesmo dia.' },
+    { data: '2026-12-08', valor: 620.34, tipo: 'Estorno', nome: 'Nubank (Pix devolvido)', categoria: 'Estornado' },
+    { data: '2026-12-08', valor: -620.34, tipo: 'Pix enviado', nome: 'Nubank (Pix devolvido)', categoria: 'Estornado',
+      nota: 'Tentativa de pagar a fatura por Pix; o valor voltou por estorno no mesmo dia.' },
+    { data: '2026-12-08', valor: 620.34, tipo: 'Estorno', nome: 'Nubank (Pix devolvido)', categoria: 'Estornado' },
+    { data: '2026-12-08', valor: -29.29, tipo: 'Pix enviado', nome: 'Nubank (Pix devolvido)', categoria: 'Estornado',
+      nota: 'Tentativa de pagar a fatura por Pix; o valor voltou por estorno no mesmo dia.' },
+    { data: '2026-12-08', valor: 29.29, tipo: 'Estorno', nome: 'Nubank (Pix devolvido)', categoria: 'Estornado' },
+    { data: '2026-12-08', valor: -1031.90, tipo: 'Boleto', nome: 'Certa Imóveis', categoria: 'Moradia',
+      nota: 'Aluguel: mesmo boleto e valor de novembro.' },
+    { data: '2026-12-08', valor: -375.61, tipo: 'Pix enviado', nome: 'Bulbe Energia', categoria: 'Contas da casa',
+      nota: 'Conta de energia elétrica.' },
+    { data: '2026-12-08', valor: -173.43, tipo: 'Pix enviado', nome: 'Águas de Governador Valadares', categoria: 'Contas da casa',
+      nota: 'Conta de água.' },
+    { data: '2026-12-08', valor: -99.90, tipo: 'Pix enviado', nome: 'IBI Telecom', categoria: 'Contas da casa',
+      nota: 'Conta de internet.' },
+    { data: '2026-12-08', valor: -620.34, tipo: 'Boleto', nome: 'Fatura Nubank', categoria: 'Fatura do cartão',
+      nota: 'Pagamento do cartão de crédito (depois que os Pix foram devolvidos).' },
+    { data: '2026-12-08', valor: -29.29, tipo: 'Boleto', nome: 'Fatura Nubank', categoria: 'Fatura do cartão',
+      nota: 'Pagamento do cartão de crédito (depois que os Pix foram devolvidos).' },
+    { data: '2026-12-08', valor: -25.13, tipo: 'Débito', nome: 'Juvenal Supermercado', categoria: 'Mercado' },
+    { data: '2026-12-08', valor: -24.00, tipo: 'Débito', nome: 'Bar do Ronilson', categoria: 'Bar e cigarro',
+      nota: 'Sem observação no extrato; associado ao bar como as demais compras no Ronilson.' },
+
+    // ---------------- 09/12 ----------------
+    { data: '2026-12-09', valor: 2000.00, tipo: 'Resgate', nome: 'RDB Nubank', categoria: 'Investimentos' },
+    { data: '2026-12-09', valor: -52.00, tipo: 'Débito', nome: 'Jarv Agropecuária', categoria: 'Pets',
+      obs: 'Caixinha de transporte dos gatos.' },
+    { data: '2026-12-09', valor: -69.80, tipo: 'Débito', nome: 'Millard Pijamas', categoria: 'Compras',
+      obs: 'Presente que a Kakau comprou para o amigo oculto com os amigos.' },
+    { data: '2026-12-09', valor: -24.00, tipo: 'Pix enviado', nome: 'Kakau (Ana Klara)', categoria: 'Outros',
+      obs: 'Kakau comprando algo.' },
+    { data: '2026-12-09', valor: -37.99, tipo: 'Débito', nome: 'Ilha dos Pets (Mercado Pago)', categoria: 'Pets',
+      obs: 'Areia para os gatos.' },
+    { data: '2026-12-09', valor: -49.59, tipo: 'Pix enviado', nome: '99 Food', categoria: 'Delivery' },
+
+    // ---------------- 10/12 ----------------
+    { data: '2026-12-10', valor: 146.00, tipo: 'Pix recebido', nome: 'Ronaldo Gabriel Castro dos Santos', categoria: 'Recebimentos' },
+    { data: '2026-12-10', valor: -100.00, tipo: 'Pix enviado', nome: 'Kakau (Ana Klara)', categoria: 'Pets',
+      obs: 'Remédio dos gatos.' },
+    { data: '2026-12-10', valor: -62.25, tipo: 'Pix enviado', nome: '99 Food', categoria: 'Delivery' },
+    { data: '2026-12-10', valor: -20.00, tipo: 'Débito', nome: 'Lanches do Marcio', categoria: 'Mercado',
+      obs: 'Coca-Cola; entra em Mercado.' },
+
+    // ---------------- 11/12 ----------------
+    { data: '2026-12-11', valor: 250.00, tipo: 'Pix recebido', nome: 'Isaac Alexandre Gomes Viana', categoria: 'Recebimentos' },
+    { data: '2026-12-11', valor: -29.18, tipo: 'Pix enviado', nome: 'iFood', categoria: 'Delivery' },
+    { data: '2026-12-11', valor: -41.36, tipo: 'Pix enviado', nome: 'iFood', categoria: 'Delivery' },
+    { data: '2026-12-11', valor: -23.00, tipo: 'Débito', nome: 'Bar do Ronilson', categoria: 'Bar e cigarro',
+      nota: 'Sem observação no extrato; associado ao bar como as demais compras no Ronilson.' },
+    { data: '2026-12-11', valor: -49.59, tipo: 'Pix enviado', nome: '99 Food', categoria: 'Delivery' },
+    { data: '2026-12-11', valor: -63.80, tipo: 'Débito', nome: 'Pipa Pizza', categoria: 'Lazer',
+      obs: 'Saidinha da Kakau.' },
+    { data: '2026-12-11', valor: -56.00, tipo: 'Pix enviado', nome: 'Mariana Marques Sena', categoria: 'Lazer',
+      obs: 'Saidinha da Kakau.' },
+
+    // ---------------- 12/12 ----------------
+    { data: '2026-12-12', valor: -17.47, tipo: 'Débito', nome: 'Juvenal Supermercado', categoria: 'Mercado' },
+    { data: '2026-12-12', valor: -17.00, tipo: 'Pix enviado', nome: 'Renato Peixoto da Silva', categoria: 'Transporte',
+      obs: 'Corrida de Uber.' },
+    { data: '2026-12-12', valor: -49.59, tipo: 'Pix enviado', nome: '99 Food', categoria: 'Delivery' },
+
+    // ---------------- 13/12 ----------------
+    { data: '2026-12-13', valor: 19.80, tipo: 'Reembolso', nome: '99 (corrida)', categoria: 'Transporte',
+      nota: 'Reembolso do Pix de R$ 19,80 para a 99 feito no mesmo dia; os dois se anulam.' },
+    { data: '2026-12-13', valor: -11.98, tipo: 'Débito', nome: 'Juvenal Supermercado', categoria: 'Mercado' },
+    { data: '2026-12-13', valor: -19.80, tipo: 'Pix enviado', nome: '99 (corrida)', categoria: 'Transporte',
+      nota: 'Pagamento à 99 (app de corrida) que foi reembolsado no mesmo dia.' },
+    { data: '2026-12-13', valor: -32.00, tipo: 'Pix enviado', nome: 'Luiz Filipe Simões de Souza', categoria: 'Transporte',
+      obs: 'Corrida de Uber.' },
+    { data: '2026-12-13', valor: -30.00, tipo: 'Pix enviado', nome: 'Rodney William de Faria Celestino', categoria: 'Transporte',
+      obs: 'Corrida de Uber.' },
+    { data: '2026-12-13', valor: -33.33, tipo: 'Pix enviado', nome: 'Luiz Gustavo de Freitas Santos', categoria: 'Lazer',
+      obs: 'Saidinha da Kakau.' },
+    { data: '2026-12-13', valor: -29.50, tipo: 'Pix enviado', nome: 'Marques Jaques Gomes', categoria: 'Lazer',
+      obs: 'Saidinha da Kakau.' },
+
+    // ---------------- 14/12 ----------------
+    { data: '2026-12-14', valor: -50.00, tipo: 'Pix enviado', nome: 'Kakau (Ana Klara)', categoria: 'Transporte',
+      obs: 'Uber e táxi da Kakau.',
+      nota: 'Pago na conta MEI dela (táxi).' },
+    { data: '2026-12-14', valor: -14.00, tipo: 'Débito', nome: 'Edmilson (Infpay)', categoria: 'Transporte',
+      obs: 'Corrida de Uber.' },
+    { data: '2026-12-14', valor: -11.98, tipo: 'Débito', nome: 'Juvenal Supermercado', categoria: 'Mercado' },
   ],
 };
